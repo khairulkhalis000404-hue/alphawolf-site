@@ -1,3 +1,6 @@
+/* Stand-ins sized like Barlow, so the page doesn't jump when the real fonts arrive */
+@font-face { font-family: "Condensed stand-in"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Arial"); font-weight: 600 800; size-adjust: 70.3%; }
+@font-face { font-family: "Body stand-in"; src: local("Arial"), local("ArialMT"), local("Roboto"); size-adjust: 95.3%; }
 :root {
   /* brand colours: one amber, black, white, greys */
   --amber: #f5a623;        /* headings, accents, buttons */
@@ -7,11 +10,14 @@
   --text-strong: #ffffff;  /* emphasis, sub-headings */
   --muted: #a1a1aa;        /* small print */
   /* type: one family, two widths */
-  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --display: "Barlow Condensed", "Condensed stand-in", "Arial Narrow", sans-serif;
+  --hero: url("img/hero.webp");
+  --body: "Barlow", "Body stand-in", "Helvetica Neue", Arial, sans-serif;
   --radius: 6px;
   --wrap: 1120px;
 }
+
+@media (max-width: 700px) { :root { --hero: url("img/hero-s.webp"); } }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
@@ -105,7 +111,7 @@ u { text-decoration: none; font-weight: 600; color: var(--text-strong); }
   position: absolute; inset: 0; z-index: -1;
   background:
     linear-gradient(100deg, rgba(10,10,10,.92) 0%, rgba(10,10,10,.75) 38%, rgba(243,146,0,.55) 75%, rgba(245,166,35,.75) 100%),
-    url("img/hero.jpg") center / cover no-repeat;
+    var(--hero) center / cover no-repeat;
   filter: saturate(.85);
 }
 .hero__bg::after { content: ""; position: absolute; inset: 0; background: rgba(245,166,35,.18); mix-blend-mode: color; }
@@ -210,7 +216,7 @@ u { text-decoration: none; font-weight: 600; color: var(--text-strong); }
 .packages { overflow: hidden; isolation: isolate; padding-bottom: 56px; }
 .packages__bg {
   position: absolute; inset: -30px; z-index: -1;
-  background: linear-gradient(180deg, rgba(14,14,16,.72), rgba(14,14,16,.86)), url("img/packages-bg.jpg") center / cover no-repeat;
+  background: linear-gradient(180deg, rgba(14,14,16,.72), rgba(14,14,16,.86)), url("img/packages-bg.webp") center / cover no-repeat;
   filter: blur(6px);
 }
 .packages__inner { text-align: center; max-width: 900px; }
